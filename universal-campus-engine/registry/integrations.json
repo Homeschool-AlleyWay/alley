@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "project": "Homoleen Universal Campus Engine",
+  "policy": {
+    "secretValuesAllowed": false,
+    "approvalRequiredForPaidUsage": true,
+    "approvalRequiredForProductionChanges": true,
+    "agentCatalogVisibility": "all-authorized-agents",
+    "credentialAccess": "brokered-task-scoped"
+  },
+  "integrations": [
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": ["3d", "materials", "animation", "rendering"],
+      "kind": "open-source-software",
+      "homepage": "https://www.blender.org/",
+      "documentation": "https://docs.blender.org/",
+      "costClass": "free-open-source",
+      "credentialRequired": false,
+      "status": "candidate"
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": ["web-3d", "rendering", "interaction"],
+      "kind": "open-source-library",
+      "homepage": "https://threejs.org/",
+      "documentation": "https://threejs.org/docs/",
+      "costClass": "free-open-source",
+      "credentialRequired": false,
+      "status": "candidate"
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas",
+      "category": ["web-3d", "world-engine", "collaboration"],
+      "kind": "engine-and-platform",
+      "homepage": "https://playcanvas.com/",
+      "documentation": "https://developer.playcanvas.com/",
+      "costClass": "verify-current-plan",
+      "credentialRequired": "depends-on-hosted-services",
+      "status": "candidate"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": ["image-generation", "workflow-orchestration"],
+      "kind": "open-source-software",
+      "homepage": "https://www.comfy.org/",
+      "documentation": "https://docs.comfy.org/",
+      "costClass": "software-free-compute-may-cost",
+      "credentialRequired": "depends-on-model-host",
+      "status": "candidate"
+    },
+    {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "category": ["pbr-textures", "hdris", "3d-assets"],
+      "kind": "asset-library-and-api",
+      "homepage": "https://polyhaven.com/",
+      "documentation": "https://polyhaven.com/api",
+      "costClass": "free-assets-check-current-terms",
+      "credentialRequired": false,
+      "status": "candidate"
+    },
+    {
+      "id": "ambientcg",
+      "name": "ambientCG",
+      "category": ["pbr-textures", "materials"],
+      "kind": "asset-library",
+      "homepage": "https://ambientcg.com/",
+      "documentation": "https://ambientcg.com/",
+      "costClass": "free-assets-check-current-terms",
+      "credentialRequired": false,
+      "status": "candidate"
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "name": "Cloudflare Workers AI",
+      "category": ["hosted-inference", "image-generation", "backend"],
+      "kind": "hosted-api",
+      "homepage": "https://www.cloudflare.com/developer-platform/products/workers-ai/",
+      "documentation": "https://developers.cloudflare.com/workers-ai/",
+      "costClass": "free-tier-or-paid-verify-current-pricing",
+      "credentialRequired": true,
+      "secretEnvVarNames": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
+      "status": "candidate"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": ["database", "auth", "storage", "realtime"],
+      "kind": "hosted-platform",
+      "homepage": "https://supabase.com/",
+      "documentation": "https://supabase.com/docs",
+      "costClass": "free-tier-or-paid-verify-current-pricing",
+      "credentialRequired": true,
+      "secretEnvVarNames": ["SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"],
+      "status": "candidate"
+    },
+    {
+      "id": "meshy",
+      "name": "Meshy",
+      "category": ["text-to-3d", "image-to-3d", "texturing"],
+      "kind": "hosted-api",
+      "homepage": "https://www.meshy.ai/",
+      "documentation": "https://docs.meshy.ai/",
+      "costClass": "verify-current-plan-and-api-pricing",
+      "credentialRequired": true,
+      "secretEnvVarNames": ["MESHY_API_KEY"],
+      "status": "candidate"
+    }
+  ]
+}
