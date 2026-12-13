@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "project": "Homoleen",
+  "auditedAt": "2026-12-13",
+  "repositories": [
+    {
+      "id": "alley",
+      "role": "current-campus-source-of-truth",
+      "visibility": "public",
+      "recommendation": "Preserve; improve in isolated tested increments."
+    },
+    {
+      "id": "Unisim2",
+      "role": "feature-donor-reference",
+      "visibility": "public",
+      "candidateFeatures": [
+        "parent-oversight-reporting",
+        "self-paced-schedule-logic",
+        "NPC-routine-patterns",
+        "A-star-pathfinding",
+        "curriculum-data-organization",
+        "broadcast-sequencing"
+      ],
+      "mergePolicy": "Compare with existing Homoleen equivalents; port only verified gaps."
+    },
+    {
+      "id": "Alleybuilderio",
+      "role": "platform-and-dashboard-pattern-donor",
+      "visibility": "private",
+      "candidateFeatures": [
+        "React-TypeScript-admin-UI",
+        "Radix-Tailwind-components",
+        "Express-server-routes",
+        "shared-API-types",
+        "Zod-validation",
+        "Vitest-testing",
+        "GrowthPath-data-model-review"
+      ],
+      "mergePolicy": "Reuse patterns selectively; do not transplant entire starter or .env."
+    },
+    {
+      "id": "Pixel-School-Simulator",
+      "role": "empty-placeholder",
+      "visibility": "public",
+      "candidateFeatures": [],
+      "mergePolicy": "No source code currently available."
+    }
+  ],
+  "featureDisposition": [
+    {
+      "feature": "3D campus and world",
+      "source": "alley",
+      "status": "existing-needs-visual-QA",
+      "action": "Preserve current campus and art direction; improve with real optimized models/materials only after side-by-side QA."
+    },
+    {
+      "feature": "NPCs and movement",
+      "source": "alley + Unisim2",
+      "status": "existing-overlap",
+      "action": "Compare schedules, dialogue memory, pathfinding and animation; avoid duplicate runtime systems."
+    },
+    {
+      "feature": "Parent dashboard",
+      "source": "alley + Unisim2",
+      "status": "compare-before-port",
+      "action": "Audit current parent experience; selectively port linked-family reporting/presence if missing."
+    },
+    {
+      "feature": "Self-paced scheduling",
+      "source": "Unisim2",
+      "status": "candidate",
+      "action": "Compare with existing class-time and assignment workflows; adopt only if it fills a verified gap."
+    },
+    {
+      "feature": "Curriculum and assessment",
+      "source": "alley + Unisim2",
+      "status": "existing-overlap",
+      "action": "Unify content schemas, standards mapping, provenance and export instead of duplicating lessons."
+    },
+    {
+      "feature": "Backend and auth",
+      "source": "Unisim2 + Alleybuilderio + alley",
+      "status": "architecture-review",
+      "action": "Choose one canonical server/data boundary; keep secrets server-side; avoid competing auth/data stores."
+    },
+    {
+      "feature": "News and broadcast",
+      "source": "alley + Unisim2",
+      "status": "existing-overlap",
+      "action": "Retain current newsroom; selectively borrow accessibility/reliability improvements."
+    },
+    {
+      "feature": "Admin and educator UI",
+      "source": "Alleybuilderio",
+      "status": "candidate",
+      "action": "Reuse components and validation patterns for future dashboard screens."
+    }
+  ]
+}
