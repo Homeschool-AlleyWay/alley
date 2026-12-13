@@ -1,3 +1,7 @@
+> **Homoleen Engine workspace:** [Start here](homoleen-engine/START-HERE.md) · [Engine files](homoleen-engine/) · [Legacy archive](archive/README.md)
+>
+> New engine development belongs in `homoleen-engine/`. Existing campus application and build files remain in place unless a dependency audit confirms they are safe to move.
+
 # UNIFY Academy
 
 One web app in one **paper-cut isometric** art style: a hallway, four lecture auditoriums and a live newsroom.
