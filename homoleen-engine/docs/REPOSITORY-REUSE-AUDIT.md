@@ -36,7 +36,7 @@ Important quality constraint: the visual-art-direction document explicitly disti
 ## Best donor features and disposition
 
 ### Port candidates from Unisim2
-1. **Parent oversight workflow** — review the existing Homoleen parent page first. If it lacks live presence, linked-child switching, daily evidence/reports, review status and safe account linking, port those specific capabilities. Do not copy the donor's punitive rule that blocks a student's future classes/tests when a parent misses a report; use supportive reminders and configurable family policies instead.
+1. **Parent oversight workflow** — source review shows alley's current parent page supports family-account sign-in, child profiles, parent access to family chats/mail, and realtime message/thread updates. It does not visibly establish a structured daily learning report with assignment evidence, attendance, review history and supportive follow-up. Unisim2's parent dashboard is the strongest candidate to study for those missing reporting functions. Adapt it to Homoleen's family model and existing data; do not copy the donor's punitive rule that blocks a student's future classes/tests when a parent misses a report. Use supportive reminders and configurable family policies instead.
 2. **Self-paced scheduling logic** — compare against alley's existing class-times and lesson flow. Consider the reusable daily-plan/window functions only if flexible scheduling is genuinely missing. Keep schedule rules age/grade configurable and avoid hard-coded punitive attendance.
 3. **NPC routine and navigation patterns** — Unisim2 has daily NPC routines and A* tile pathfinding. Alley already documents its own scheduled NPCs and A* movement, so compare behavior and performance before adopting. Port only missing tests or algorithms, not a second NPC system.
 4. **Curriculum and dialogue data organization** — compare schemas and content coverage. Merge only unique, reviewed curriculum packs and reusable schema/data validators, preserving age-band appropriateness and provenance.
@@ -66,8 +66,8 @@ The private Alleybuilderio repository's root directory listing includes a tracke
 
 ## Next implementation sequence
 
-1. Complete a current-vs-donor feature matrix for parent oversight, self-paced learning, curriculum, NPC behaviors and broadcast.
-2. Add automated secret scanning and CI checks before moving code.
-3. Port one isolated, high-value missing feature at a time, starting with parent/educator reporting if the current parent workflow lacks it.
+1. Add automated secret scanning and CI checks before moving code.
+2. Prototype structured parent learning reports in an isolated branch, reusing the donor's reporting concepts but not its punitive gating.
+3. Compare the donor self-paced schedule with current Homoleen class scheduling and document any genuine gap.
 4. Establish asset provenance/licensing and a repeatable GLB/PBR pipeline.
 5. Add staging QA on Android and desktop before any production promotion.
