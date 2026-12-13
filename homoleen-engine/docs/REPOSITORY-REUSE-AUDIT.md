@@ -1,7 +1,7 @@
 # Homoleen Repository Reuse Audit
 
 Audit date: 2026-12-13  
-Scope: repositories visible through the connected GitHub account. This is a source review, not a runtime QA sign-off.
+Scope: all five repositories returned by the connected GitHub account. This is a source review, not a runtime QA sign-off.
 
 ## Repositories reviewed
 
@@ -11,6 +11,7 @@ Scope: repositories visible through the connected GitHub account. This is a sour
 | [Unisim2](https://github.com/Homeschool-AlleyWay/Unisim2) | Public | Maple Grove Phaser school simulator, React wrapper, curriculum and dialogue data, NPC routines, A* navigation, broadcast system, parent dashboard, self-paced schedule logic, character system, 3D classroom | Treat as a feature donor/reference. Port only capabilities that solve a confirmed gap in alley. Do not merge the entire app: its workspace/API scaffolding and Phaser/React architecture differ from alley's build. |
 | [Alleybuilderio](https://github.com/Homeschool-AlleyWay/Alleybuilderio) | Private | React/Vite/Express starter, TypeScript, shared API types, Zod, Vitest, Radix UI/Tailwind components, server-side route pattern; GrowthPath educational framework identified in commit history | Reuse selected admin/dashboard patterns, validation and testing practices. Do not replace the campus runtime with this starter. |
 | [Pixel-School-Simulator](https://github.com/Homeschool-AlleyWay/Pixel-School-Simulator) | Public | Repository is empty | No code to reuse yet. Keep as a placeholder or leave untouched. |
+| [demo-repository](https://github.com/Homeschool-AlleyWay/demo-repository) | Private | Minimal README, index page and package manifest only | No substantial campus, education or engine capability identified. No merge recommended. |
 
 ## Strongest existing work to preserve in alley
 
