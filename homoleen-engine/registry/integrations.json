@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "Homoleen Universal Campus Engine",
   "policy": {
     "secretValuesAllowed": false,
@@ -12,7 +12,12 @@
     {
       "id": "blender",
       "name": "Blender",
-      "category": ["3d", "materials", "animation", "rendering"],
+      "category": [
+        "3d",
+        "materials",
+        "animation",
+        "rendering"
+      ],
       "kind": "open-source-software",
       "homepage": "https://www.blender.org/",
       "documentation": "https://docs.blender.org/",
@@ -23,7 +28,11 @@
     {
       "id": "threejs",
       "name": "Three.js",
-      "category": ["web-3d", "rendering", "interaction"],
+      "category": [
+        "web-3d",
+        "rendering",
+        "interaction"
+      ],
       "kind": "open-source-library",
       "homepage": "https://threejs.org/",
       "documentation": "https://threejs.org/docs/",
@@ -34,7 +43,11 @@
     {
       "id": "playcanvas",
       "name": "PlayCanvas",
-      "category": ["web-3d", "world-engine", "collaboration"],
+      "category": [
+        "web-3d",
+        "world-engine",
+        "collaboration"
+      ],
       "kind": "engine-and-platform",
       "homepage": "https://playcanvas.com/",
       "documentation": "https://developer.playcanvas.com/",
@@ -45,7 +58,10 @@
     {
       "id": "comfyui",
       "name": "ComfyUI",
-      "category": ["image-generation", "workflow-orchestration"],
+      "category": [
+        "image-generation",
+        "workflow-orchestration"
+      ],
       "kind": "open-source-software",
       "homepage": "https://www.comfy.org/",
       "documentation": "https://docs.comfy.org/",
@@ -56,7 +72,11 @@
     {
       "id": "polyhaven",
       "name": "Poly Haven",
-      "category": ["pbr-textures", "hdris", "3d-assets"],
+      "category": [
+        "pbr-textures",
+        "hdris",
+        "3d-assets"
+      ],
       "kind": "asset-library-and-api",
       "homepage": "https://polyhaven.com/",
       "documentation": "https://polyhaven.com/api",
@@ -67,7 +87,10 @@
     {
       "id": "ambientcg",
       "name": "ambientCG",
-      "category": ["pbr-textures", "materials"],
+      "category": [
+        "pbr-textures",
+        "materials"
+      ],
       "kind": "asset-library",
       "homepage": "https://ambientcg.com/",
       "documentation": "https://ambientcg.com/",
@@ -78,38 +101,190 @@
     {
       "id": "cloudflare-workers-ai",
       "name": "Cloudflare Workers AI",
-      "category": ["hosted-inference", "image-generation", "backend"],
+      "category": [
+        "hosted-inference",
+        "image-generation",
+        "backend"
+      ],
       "kind": "hosted-api",
       "homepage": "https://www.cloudflare.com/developer-platform/products/workers-ai/",
       "documentation": "https://developers.cloudflare.com/workers-ai/",
       "costClass": "free-tier-or-paid-verify-current-pricing",
       "credentialRequired": true,
-      "secretEnvVarNames": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
+      "secretEnvVarNames": [
+        "CLOUDFLARE_API_TOKEN",
+        "CLOUDFLARE_ACCOUNT_ID"
+      ],
       "status": "candidate"
     },
     {
       "id": "supabase",
       "name": "Supabase",
-      "category": ["database", "auth", "storage", "realtime"],
+      "category": [
+        "database",
+        "auth",
+        "storage",
+        "realtime"
+      ],
       "kind": "hosted-platform",
       "homepage": "https://supabase.com/",
       "documentation": "https://supabase.com/docs",
       "costClass": "free-tier-or-paid-verify-current-pricing",
       "credentialRequired": true,
-      "secretEnvVarNames": ["SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"],
+      "secretEnvVarNames": [
+        "SUPABASE_URL",
+        "SUPABASE_ANON_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY"
+      ],
       "status": "candidate"
     },
     {
       "id": "meshy",
       "name": "Meshy",
-      "category": ["text-to-3d", "image-to-3d", "texturing"],
+      "category": [
+        "text-to-3d",
+        "image-to-3d",
+        "texturing"
+      ],
       "kind": "hosted-api",
       "homepage": "https://www.meshy.ai/",
       "documentation": "https://docs.meshy.ai/",
       "costClass": "verify-current-plan-and-api-pricing",
       "credentialRequired": true,
-      "secretEnvVarNames": ["MESHY_API_KEY"],
+      "secretEnvVarNames": [
+        "MESHY_API_KEY"
+      ],
       "status": "candidate"
+    }
+  ],
+  "mcpQuickAuth": [
+    {
+      "id": "netlify-mcp",
+      "name": "Netlify MCP",
+      "endpoint": "https://mcp.netlify.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "costClass": "free-plan-usage-limits",
+      "requiresCard": false,
+      "requiresApiKey": false,
+      "setupSecondsAfterConnectPage": 30,
+      "homoleenUse": [
+        "site-listing",
+        "deployments",
+        "preview-deploys",
+        "deploy-status"
+      ],
+      "connectionState": "needs-user-authorization",
+      "officialDocs": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/"
+    },
+    {
+      "id": "figma-mcp",
+      "name": "Figma Remote MCP",
+      "endpoint": "https://mcp.figma.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "costClass": "free-starter-read-access; paid-seat-required-for-some-write-workflows",
+      "requiresCard": false,
+      "requiresApiKey": false,
+      "setupSecondsAfterConnectPage": 30,
+      "homoleenUse": [
+        "read-design-context",
+        "inspect-components",
+        "inspect-variables",
+        "design-capture"
+      ],
+      "connectionState": "needs-user-authorization",
+      "officialDocs": "https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server"
+    },
+    {
+      "id": "supabase-mcp",
+      "name": "Supabase MCP",
+      "endpoint": "https://mcp.supabase.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "costClass": "free-tier-with-resource-limits",
+      "requiresCard": false,
+      "requiresApiKey": false,
+      "setupSecondsAfterConnectPage": 30,
+      "homoleenUse": [
+        "schema-inspection",
+        "database-inspection",
+        "auth-and-storage-review"
+      ],
+      "connectionState": "needs-user-authorization",
+      "safetyDefault": "read-only; explicit approval required for writes",
+      "officialDocs": "https://supabase.com/docs/guides/ai-tools/mcp"
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub MCP",
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "costClass": "free-account-supported; premium-toolsets-may-require-paid-entitlements",
+      "requiresCard": false,
+      "requiresApiKey": false,
+      "setupSecondsAfterConnectPage": 30,
+      "homoleenUse": [
+        "repositories",
+        "branches",
+        "commits",
+        "pull-requests",
+        "issues",
+        "code"
+      ],
+      "connectionState": "connected-in-chat-workspace",
+      "officialDocs": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server"
+    }
+  ],
+  "freeAssetSources": [
+    {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "url": "https://polyhaven.com/",
+      "kind": "free-asset-library-and-api",
+      "authRequired": false,
+      "homoleenUse": [
+        "hdris",
+        "pbr-materials",
+        "textures",
+        "3d-assets"
+      ]
+    },
+    {
+      "id": "ambientcg",
+      "name": "ambientCG",
+      "url": "https://ambientcg.com/",
+      "kind": "free-asset-library",
+      "authRequired": false,
+      "homoleenUse": [
+        "pbr-materials",
+        "ground-textures",
+        "building-materials"
+      ]
+    },
+    {
+      "id": "kenney",
+      "name": "Kenney Assets",
+      "url": "https://kenney.nl/assets",
+      "kind": "free-asset-library",
+      "authRequired": false,
+      "homoleenUse": [
+        "stylized-props",
+        "ui",
+        "environment-kits"
+      ]
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "url": "https://fonts.google.com/",
+      "kind": "free-font-library",
+      "authRequired": false,
+      "homoleenUse": [
+        "ui-typography",
+        "branding"
+      ]
     }
   ]
 }
