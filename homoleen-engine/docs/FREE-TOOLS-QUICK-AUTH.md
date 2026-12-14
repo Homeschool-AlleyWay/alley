@@ -54,9 +54,10 @@ These are especially useful for Homoleen's world art. They are not MCP servers, 
 
 ## Current connection checks
 
-- GitHub: working in this ChatGPT workspace.
-- Netlify: the connected project-list check returned no accessible projects. Reauthorize the Netlify connection and select the account/site that owns newcademy.netlify.app before relying on deployment actions.
-- Figma and Supabase: connection is available as an option, but account authorization and a successful identity/project check are still required before treating either as connected.
+- GitHub: connected and working in this ChatGPT workspace.
+- Netlify: OAuth is connected and a Free team is visible, but that team returns zero sites. The newcademy.netlify.app deployment is not visible in the connected team. The remaining action is to grant this Netlify connection access to the team that owns that site, or confirm the correct Netlify account.
+- Figma: connected on a Starter View seat. Read/inspect workflows are available; some design-write workflows require a paid seat.
+- Supabase: connected and three projects are visible. The existing unify-academy project is currently marked INACTIVE. Do not create a duplicate database or resume/modify it without checking whether it is the intended Homoleen backend.
 
 ## Official setup references
 
