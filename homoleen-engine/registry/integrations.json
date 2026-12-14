@@ -174,7 +174,7 @@
         "preview-deploys",
         "deploy-status"
       ],
-      "connectionState": "needs-user-authorization",
+      "connectionState": "oauth-connected-team-has-zero-visible-sites",
       "officialDocs": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/"
     },
     {
@@ -193,7 +193,7 @@
         "inspect-variables",
         "design-capture"
       ],
-      "connectionState": "needs-user-authorization",
+      "connectionState": "connected-starter-view-seat",
       "officialDocs": "https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server"
     },
     {
@@ -211,7 +211,7 @@
         "database-inspection",
         "auth-and-storage-review"
       ],
-      "connectionState": "needs-user-authorization",
+      "connectionState": "connected-existing-projects-found; unify-academy-inactive",
       "safetyDefault": "read-only; explicit approval required for writes",
       "officialDocs": "https://supabase.com/docs/guides/ai-tools/mcp"
     },
