@@ -13,8 +13,9 @@ https://github.com/Homeschool-AlleyWay/alley/tree/main/homoleen-engine
 5. [Feature port map](registry/feature-port-map.json) — what exists across the connected repos and what may be worth reusing.
 6. [Repository reuse audit](docs/REPOSITORY-REUSE-AUDIT.md) — findings and safe merge recommendations.
 7. [Commercial readiness plan](docs/COMMERCIAL-READINESS.md) — revenue models, launch stages and product quality gates.
-8. [Security policy](security/SECRETS-AND-ACCESS.md) — credential and approval rules.
-9. [Roadmap](docs/ROADMAP.md) — implementation phases and completion criteria.
+8. [Competitor landscape](docs/COMPETITOR-LANDSCAPE.md) — adjacent virtual school worlds and Homoleen's differentiation opportunity.
+9. [Security policy](security/SECRETS-AND-ACCESS.md) — credential and approval rules.
+10. [Roadmap](docs/ROADMAP.md) — implementation phases and completion criteria.
 
 ## Working rule
 Build new engine work here. Keep the existing campus application and its active build sources intact until dependencies have been audited and a change is verified. Never put secret values in this public repository.
