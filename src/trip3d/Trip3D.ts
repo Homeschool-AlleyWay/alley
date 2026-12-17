@@ -54,9 +54,30 @@ export class Trip3D {
   renderer: THREE.WebGLRenderer; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(70, 1, 0.1, 400); stereo: StereoEffect | null = null; vr = false; world = new THREE.Group(); ticks: Tick[] = []; trip!: Trip;
   yaw = 0; pitch = 0; gyro = false; ray = new THREE.Raycaster(); hot: { m: THREE.Mesh; s: Spot; seen: boolean }[] = []; dwell = 0; hover: Spot | null = null; t = 0; last = performance.now(); guide!: THREE.Sprite; guideCv = document.createElement("canvas"); guideTex = new THREE.CanvasTexture(this.guideCv); mouth = 0; speaking = false; px: TripPx | null = null;
   onFact: (s: Spot, all: boolean) => void = () => { /* host sets */ }; onHover: (s: Spot | null, pct: number) => void = () => { /* host sets */ };
+  private raf = 0;
+  private readonly onVisibilityChange = () => {
+    if (document.hidden) {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      return;
+    }
+    this.last = performance.now();
+    if (!this.raf) this.raf = requestAnimationFrame(this.frame);
+  };
   constructor(public host: HTMLElement) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: true }); this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(this.renderer.domElement); const hemi = new THREE.HemisphereLight(0xffffff, 0x888899, 1.9); this.scene.add(this.world, hemi); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(5, 12, 4); this.scene.add(sun); if (isPixar()) this.px = setupPixarTrip(this, hemi, sun);
-    this.cam.position.set(0, 1.6, 0); this.bind(); addEventListener("resize", () => this.resize()); this.resize(); requestAnimationFrame(this.frame);
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+    // A 2x device-pixel ratio renders four times as many pixels as 1x. Keep the
+    // field trip crisp on phones without making high-density screens do excess work.
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    host.appendChild(this.renderer.domElement);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x888899, 1.9); this.scene.add(this.world, hemi);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(5, 12, 4); this.scene.add(sun);
+    if (isPixar()) this.px = setupPixarTrip(this, hemi, sun);
+    this.cam.position.set(0, 1.6, 0); this.bind();
+    addEventListener("resize", () => this.resize());
+    document.addEventListener("visibilitychange", this.onVisibilityChange);
+    this.resize();
+    if (!document.hidden) this.raf = requestAnimationFrame(this.frame);
   }
   resize() { const w = this.host.clientWidth || innerWidth, h = this.host.clientHeight || innerHeight; this.renderer.setSize(w, h); this.px?.look.resize(w, h); this.stereo?.setSize(w, h); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   load(t: Trip) {
@@ -96,7 +117,8 @@ export class Trip3D {
     if (this.speaking) { const o = Math.floor(this.t * 7) % 3; if (o !== this.mouth) { this.mouth = o; this.drawGuide((this as any).npc, [0.1, 0.7, 0.4][o]); } }
     if (this.guide) { this.guide.position.copy(this.cam.position).add(new THREE.Vector3(Math.sin(this.yaw + 0.2) * 2.8, -0.7 + this.pitch * -0.5, -Math.cos(this.yaw + 0.2) * 2.8)); }
     this.px?.update(dt, this.t);
-    if (this.vr && this.stereo) this.stereo.render(this.scene, this.cam); else if (this.px) this.px.look.render(dt); else this.renderer.render(this.scene, this.cam); requestAnimationFrame(this.frame);
+    if (this.vr && this.stereo) this.stereo.render(this.scene, this.cam); else if (this.px) this.px.look.render(dt); else this.renderer.render(this.scene, this.cam);
+    if (!document.hidden) this.raf = requestAnimationFrame(this.frame); else this.raf = 0;
   };
 }
 void FACE;
