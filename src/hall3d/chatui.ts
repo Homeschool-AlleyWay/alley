@@ -4,6 +4,7 @@ import { PORTRAIT_SCALE, type Look } from "./characters";
 import { Convo, converse, type Ctx, type Opt, type Reply } from "./dialogue";
 import { byId, type NpcDef } from "./roster";
 import { Social, hearts, tier } from "./social";
+import { voice } from "../class3d/voice";
 
 const CSS = `
 .uchat{position:absolute;left:0;right:0;bottom:0;z-index:45;display:none;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
@@ -93,6 +94,9 @@ export class ChatPanel {
     r.options.forEach((o, i) => { const b = el("button", "", this.optsEl, `${i + 1}. ${o.label}`); b.type = "button"; b.onclick = () => void this.pick(o); });
     const you = this.textEl.querySelector(".you"); this.textEl.innerHTML = ""; if (you) this.textEl.appendChild(you);
     this.full = r.text; this.typing = 0; this.mood = r.mood; this.onReply(r, this.npc!);
+    // Hallway and staff conversations use the same free, personality-shaped voice engine as lessons.
+    const spokenMood = r.mood === "excited" || r.mood === "happy" ? "joy" : r.mood === "sad" ? "upset" : r.mood === "annoyed" ? "frustrated" : "neutral";
+    if (this.npc) void voice.speak(this.npc, r.text, spokenMood);
     if (r.end) setTimeout(() => this.close(), Math.min(2600, 900 + r.text.length * 28));
   }
   private mood = "happy";
